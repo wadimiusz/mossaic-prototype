@@ -35,7 +35,7 @@ Since we know the value N and hence the precision obtained by the sampling metho
 
 Slides from the AISC 2026 demo day: [AlphaEvolving sampling](https://wadimiusz.me/mossaic_slides.pdf).
 
-The score is the mean log-probability that the evolved `build_dist` assigns to held-out residual-stream samples, measured against a diagonal-Gaussian baseline. In each setting, one program has to work for all models.
+The score is the mean log-probability that the evolved `build_dist` assigns to the model's actual residual-stream activations, measured against a diagonal-Gaussian baseline fitted to the same activations. The program never sees the activations: it only gets the weights and config. In each setting, one program has to work for all models.
 
 | Setting | Models | Best result | Strategy the search found |
 | --- | --- | --- | --- |
