@@ -40,7 +40,9 @@ The score is the mean log-probability that the evolved `build_dist` assigns to t
 | Setting | Models | Best result | Strategy the search found |
 | --- | --- | --- | --- |
 | Modular addition | 39 (13 primes × 3 seeds) | +385 nats | Forward pass × per-class low-rank Gaussian × Fourier-aware variance |
-| Five task families, task label hidden: modular addition, greater-than, Dyck, DFA, induction | 90 | +24 nats on average | Generic forward pass on random inputs, k-means, diagonal-Gaussian mixture |
+| Five task families, task label hidden: modular addition, greater-than, Dyck, DFA, induction | 90 | +24 nats on the 10 models it was scored on; +0.4 nats on average over all 90, beating the baseline on 34 | Generic forward pass on random inputs, k-means, diagonal-Gaussian mixture |
+
+Each evaluation scores a program on a random subset of the models, so the best score of a run partly reflects a lucky subset. Re-scored on all 90 models, the five-family winner beats the baseline on greater-than (15 of 15 models), Dyck (10 of 12) and DFA (8 of 12), but not on induction (0 of 12) or modular addition (1 of 39).
 
 Lessons:
 
